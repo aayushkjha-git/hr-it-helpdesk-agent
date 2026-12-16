@@ -12,6 +12,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Copy Streamlit theme, project code, and policy documents
+COPY .streamlit/ ./.streamlit/
+COPY data/ ./data/
+COPY src/ ./src/
+COPY tests/ ./tests/
+
 # Copy project code and policy documents
 COPY data/ ./data/
 COPY src/ ./src/
