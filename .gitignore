@@ -1,0 +1,10 @@
+# Secrets & environment variables
+.env
+
+# Python virtual environment & cache
+venv/
+__pycache__/
+*.py[cod]
+
+# Local vector database (auto-generated on startup)
+chroma_db/

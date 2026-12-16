@@ -1,0 +1,29 @@
+services:
+  postgres_db:
+    image: postgres:16-alpine
+    container_name: helpdesk_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: helpdesk_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./data/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+      - postgres_data:/var/lib/postgresql/data
+
+  helpdesk_app:
+    build: .
+    container_name: helpdesk_agent_ui
+    depends_on:
+      - postgres_db
+    env_file:
+      - .env
+    environment:
+      # Inside Docker, containers talk to each other using the service name 'postgres_db' on port 5432
+      DATABASE_URL: postgresql://admin:secretpassword@postgres_db:5432/helpdesk_db
+    ports:
+      - "8501:8501"
+
+volumes:
+  postgres_data:
