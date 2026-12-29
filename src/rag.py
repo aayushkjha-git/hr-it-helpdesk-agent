@@ -1,8 +1,9 @@
 import sys
 
 try:
-    __import__("pysqlite3")
-    sys.modules["sqlite3"] = sys.modules.pop("pysqlite3")
+    import pysqlite3.dbapi2 as pysqlite3_mod
+    if hasattr(pysqlite3_mod, "sqlite_version_info"):
+        sys.modules["sqlite3"] = pysqlite3_mod
 except ImportError:
     pass
 from pathlib import Path
