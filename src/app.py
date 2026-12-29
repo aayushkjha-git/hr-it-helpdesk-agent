@@ -23,6 +23,13 @@ from src.guardrails import redact_pii
 
 load_dotenv()
 
+try:
+    for _key in ("GOOGLE_API_KEY", "DATABASE_URL"):
+        if _key in st.secrets and not os.getenv(_key):
+            os.environ[_key] = str(st.secrets[_key])
+except Exception:
+    pass
+
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql://admin:secretpassword@127.0.0.1:5433/helpdesk_db",
