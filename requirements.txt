@@ -10,3 +10,4 @@ langchain-mcp-adapters
 pydantic
 streamlit
 gTTS
+pysqlite3-binary; sys_platform == "linux"
