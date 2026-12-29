@@ -11,5 +11,5 @@ pydantic
 streamlit
 gTTS
 pysqlite3-binary; sys_platform == "linux"
-mcp==<your_working_version>
-langchain-mcp-adapters==<your_working_version>
+mcp>=1.24.0,<2.0.0
+langchain-mcp-adapters==0.3.2
